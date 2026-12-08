@@ -23,11 +23,12 @@ function verifyToken(token) {
 }
 
 const isProduction = process.env.NODE_ENV === 'production';
-const sameSite = process.env.COOKIE_SAME_SITE || (isProduction ? 'none' : 'lax');
+const isCrossSiteHttps = (process.env.CLIENT_URL || '').startsWith('https://');
+const sameSite = process.env.COOKIE_SAME_SITE || (isProduction || isCrossSiteHttps ? 'none' : 'lax');
 
 const COOKIE_OPTIONS = {
   httpOnly: true,
-  secure: isProduction || sameSite === 'none',
+  secure: isProduction || isCrossSiteHttps || sameSite === 'none',
   sameSite,
   maxAge: 7 * 24 * 60 * 60 * 1000,
   path: '/'

@@ -8,7 +8,7 @@ const authRoutes = require('./routes/auth.routes');
 
 const app = express();
 
-if (process.env.NODE_ENV === 'production') {
+if (process.env.NODE_ENV === 'production' || process.env.RENDER === 'true') {
   app.set('trust proxy', 1);
 }
 
